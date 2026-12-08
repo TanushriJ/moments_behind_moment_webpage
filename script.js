@@ -67,100 +67,6 @@
     };
   }
 
-  // Introduce the hero once and give larger story text a slow reading scroll.
-  const heroChat = document.querySelector('.heroChatFigure');
-  const heroThread = document.querySelector('.heroConversation');
-  const heroQuestionText = document.querySelector('.heroChatQuestionText');
-  const heroAnswer = document.querySelector('.heroChatAnswer');
-  const heroReadingScroll = heroThread ? createReadingScroll(heroThread, 24) : null;
-  let finishHeroIntroduction = () => {};
-  if (heroChat && heroThread && heroQuestionText && heroAnswer && heroQuestionText.animate && !isReducedMotion()) {
-    let heroStarted = false;
-    let heroObserver;
-    let heroAnimation;
-    heroChat.dataset.chatPhase = 'waiting';
-    heroQuestionText.style.visibility = 'hidden';
-    heroAnswer.style.visibility = 'hidden';
-    const settleHeroChat = () => {
-      heroStarted = true;
-      heroObserver?.disconnect();
-      heroAnimation?.cancel();
-      heroQuestionText.style.visibility = '';
-      heroAnswer.style.visibility = '';
-      heroChat.dataset.chatPhase = 'ready';
-    };
-    finishHeroIntroduction = settleHeroChat;
-    const introduceHeroChat = async () => {
-      if (heroStarted) return;
-      heroStarted = true;
-      heroObserver?.disconnect();
-      if (isReducedMotion()) { settleHeroChat(); return; }
-      heroChat.dataset.chatPhase = 'typing';
-      heroQuestionText.style.visibility = '';
-      try {
-        heroAnimation = heroQuestionText.animate([
-          { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }
-        ], { duration: 1500, easing: 'steps(32, end)' });
-        await heroAnimation.finished;
-        heroAnswer.style.visibility = '';
-        heroChat.dataset.chatPhase = 'answering';
-        heroAnimation = heroAnswer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
-        await heroAnimation.finished;
-        settleHeroChat();
-        heroReadingScroll?.follow(4000);
-      } catch {
-        settleHeroChat();
-      }
-    };
-    heroThread.addEventListener('wheel', settleHeroChat, { once: true, passive: true });
-    heroThread.addEventListener('touchstart', settleHeroChat, { once: true, passive: true });
-    heroThread.addEventListener('focus', settleHeroChat, { once: true });
-    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
-      if (event.matches) settleHeroChat();
-    });
-    if ('IntersectionObserver' in window) {
-      heroObserver = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) void introduceHeroChat();
-      }, { threshold: .25 });
-      heroObserver.observe(heroChat);
-    } else {
-      void introduceHeroChat();
-    }
-  }
-
-  const heroFollowupAnswers = {
-    changed: `<p>You spent <strong>€3,074.49 this month</strong>, compared with <strong>€1,684.49 last month</strong>.</p>
-      <dl class="heroCostBreakdown">
-        <div><dt>Fixed costs <strong>+€40</strong></dt></div>
-        <div><dt>Variable costs <strong>+€100</strong></dt></div>
-        <div><dt>New couch <strong>+€1,250</strong></dt></div>
-      </dl><p>That adds up to the <strong>€1,390 increase</strong>. The couch is a one-off purchase.</p>`,
-    bills: `<p><strong>Utilities rose by €40</strong>, from €160 to €200.</p>
-      <p>Rent stayed at <strong>€900</strong> and subscriptions at <strong>€74.49</strong>. Together, your fixed costs came to <strong>€1,174.49</strong>.</p>`,
-    everyday: `<p>Your variable costs rose by <strong>€100</strong>, from €550 to <strong>€650</strong>.</p>
-      <dl class="heroCostBreakdown">
-        <div><dt>Groceries <strong>€350</strong></dt></div>
-        <div><dt>Transport <strong>€120</strong></dt></div>
-        <div><dt>Eating out <strong>€180</strong></dt></div>
-      </dl><p>The couch is counted separately as a one-off purchase.</p>`
-  };
-  const heroFollowupButtons = Array.from(document.querySelectorAll('[data-hero-followup]'));
-  const heroFollowupExchange = document.getElementById('hero-followup-exchange');
-  heroFollowupButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const answer = heroFollowupAnswers[button.dataset.heroFollowup];
-      if (!answer || !heroFollowupExchange || !heroThread) return;
-      finishHeroIntroduction();
-      heroFollowupButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      heroFollowupExchange.innerHTML = `<div class="heroChatUser"><p>${button.textContent}</p></div>
-        <div class="heroChatReply">${answer.replace('<p>', '<p><span class="heroChatAvatar" aria-hidden="true">✳</span>')}</div>`;
-      heroFollowupExchange.hidden = false;
-      heroReadingScroll?.reset();
-      if (isReducedMotion()) heroThread.scrollTop = heroThread.scrollHeight;
-      else heroReadingScroll?.follow(800);
-    });
-  });
-
   // Reveal the supporting sections when they enter the viewport.
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -202,6 +108,7 @@
     if (index < 0 || index >= panels.length || !panels[index]) return;
     cancelPanelPreview();
     activeWalkthroughStep = index;
+    const titleHadFocus = stepButtons.includes(document.activeElement);
 
     // Update buttons
     stepButtons.forEach((btn, i) => {
@@ -209,9 +116,11 @@
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-selected', String(isActive));
       btn.tabIndex = isActive ? 0 : -1;
+      btn.hidden = !isActive;
       const fill = btn.querySelector('.stepFill');
       if (fill) fill.style.width = i < index || (i === index && !previewRunning) ? '100%' : '0%';
     });
+    if (titleHadFocus) stepButtons[index].focus({ preventScroll: true });
 
     // Update panels
     panels.forEach((panel, i) => {
@@ -247,15 +156,24 @@
     });
   });
 
+  document.getElementById('preview-previous')?.addEventListener('click', () => {
+    takeOverPreview();
+    setWalkthroughStep((activeWalkthroughStep + panels.length - 1) % panels.length);
+  });
+  document.getElementById('preview-next')?.addEventListener('click', () => {
+    takeOverPreview();
+    setWalkthroughStep((activeWalkthroughStep + 1) % panels.length);
+  });
+  document.getElementById('preview-replay')?.addEventListener('click', () => {
+    void startLivePreview({ restart: true });
+  });
+
   nextStepBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       takeOverPreview();
       const nextIdx = parseInt(btn.dataset.nextStep, 10) || 1;
       setWalkthroughStep(nextIdx);
       stepButtons[nextIdx].focus({ preventScroll: true });
-      document.querySelector('.walkthroughStepper')?.scrollIntoView({
-        behavior: isReducedMotion() ? 'instant' : 'smooth', block: 'start'
-      });
     });
   });
 

@@ -2869,3 +2869,155 @@ button, input { font: inherit; }
 .chatBarCaption strong, .chatColumnFill strong, .pieLegendVal, .pieCenterTotal, .pieCenterSub { font-family: var(--font-story); }
 .chatColumnFill strong { font-size: 12px; }
 .chatMockChart .chartToggleBtn { font-family: var(--font-story); font-size: 12px; }
+
+/* The live walkthrough shares the hero, with one changing step title. */
+.hero { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: stretch; }
+.heroHowFlow { padding: 14px; }
+.heroHowGrid { gap: 6px; }
+.heroHowStep, .heroHowStep.highlight { padding: 12px 6px; }
+.heroHowName { white-space: normal; font-size: 11.5px; }
+.heroHowSub { font-size: 10px; }
+.heroPreviewSlot { position: relative; min-width: 0; min-height: 640px; }
+.heroPreview {
+  position: absolute; inset: 0; display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px;
+  min-width: 0; padding: 18px; background: var(--color-card-bg);
+  border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl); container: hero-preview / inline-size;
+}
+.heroPreviewHeader { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 12px; }
+.heroPreview > .anchorAlias { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.heroPreviewHeader > .previewLiveLabel { grid-column: 1; font-size: 10px; max-width: none; }
+.heroPreview .walkthroughStepper { display: block; margin: 0; grid-column: 1; min-width: 0; }
+.heroPreview .walkthroughStepBtn {
+  display: flex; flex-direction: row; align-items: baseline; gap: 12px;
+  padding: 0 0 9px; width: 100%; min-height: 34px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  transform: none; overflow: visible;
+}
+.heroPreview .walkthroughStepBtn strong { font: 400 24px/1.25 var(--font-story); letter-spacing: -.025em; }
+.heroPreview .stepBadge { font-size: 11px; font-weight: 400; color: var(--color-text-secondary); }
+.heroPreview .stepTrack { position: absolute; bottom: 0; left: 0; margin: 0; width: 100%; height: 2px; }
+.heroPreview .stepFill { display: block; }
+.previewNavigation { display: flex; gap: 5px; grid-column: 2; grid-row: 1 / span 2; }
+.previewNavigation button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 32px; min-height: 34px; padding: 5px;
+  background: transparent; color: var(--color-text-secondary);
+  border: 1px solid var(--color-border); border-radius: 7px; font-size: 12px;
+}
+.previewNavigation button:last-child { padding-inline: 10px; }
+.previewNavigation button:hover { color: var(--color-accent); background: var(--color-accent-bg); border-color: #c8dbcf; }
+.heroPreview .walkthroughContainer { min-height: 0; height: 100%; margin: 0; }
+.heroPreview .walkthroughPanel { height: 100%; min-width: 0; }
+.heroPreview :is(.uploadDemoCard, .understandCard, .chatMockup) {
+  height: 100%; min-height: 0; width: 100%; box-shadow: none; border-radius: 12px;
+}
+.heroPreview .previewPrivacy { margin: 0; gap: 8px; flex-wrap: wrap; font-size: 11px; }
+.heroPreview .previewPrivacy .explorePrivacyBtn { font-size: 11px; }
+
+.heroPreview .uploadDemoCard { grid-template-columns: 1fr; grid-template-rows: minmax(180px, 1fr) auto; padding: 16px; gap: 16px; }
+.heroPreview .uploadZoneDemo { min-width: 0; padding: 18px 12px; }
+.heroPreview .uploadFileDrop { max-width: 100%; padding: 12px; gap: 10px; }
+.heroPreview .uploadFileIcon { flex-shrink: 0; width: 34px; height: 38px; }
+.heroPreview .uploadFileInfo { min-width: 0; }
+.heroPreview .uploadFileName { font-size: 12px; overflow-wrap: anywhere; }
+.heroPreview .uploadFileSize { font-size: 10px; }
+.heroPreview .uploadReadyBadge { margin: 0; flex-shrink: 0; font-size: 9px; padding: 4px 6px; }
+.heroPreview .uploadStatusRow { justify-content: center; margin-top: 12px; gap: 6px; }
+.heroPreview .uploadStatusChip { font-size: 10px; padding: 4px 6px; }
+.heroPreview .uploadProcessing { margin-top: 12px; }
+.heroPreview .uploadExtractedList { gap: 8px; min-width: 0; }
+.heroPreview .uploadExtractedHeader { font-size: 9px; gap: 10px; flex-wrap: wrap; }
+.heroPreview .extractedItem { padding: 9px 12px; gap: 12px; }
+.heroPreview .extractedMeta { min-width: 0; }
+.heroPreview .extractedMeta strong { font-size: 13px; }
+.heroPreview .extractedAmount { white-space: nowrap; font-size: 12px; }
+.heroPreview .uploadCtaWrap { padding-top: 4px; }
+.heroPreview .stepNextBtn { min-height: 36px; padding: 8px 12px; font-size: 12px; }
+
+.heroPreview .understandCard {
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: 28px 20px auto minmax(0, 1fr);
+  gap: 8px; padding: 16px; overflow-y: auto;
+}
+.heroPreview :is(.understandChartHeader, .understandLegend, .understandChartWrapper) { grid-column: 1; }
+.heroPreview .understandPlot, .heroPreview .understandChart { height: 175px; max-width: none; }
+.heroPreview .understandTooltip { padding: 10px 12px; gap: 6px 12px; margin-top: 6px; }
+.heroPreview .understandTooltipGrid { gap: 8px; }
+.heroPreview .tooltipScope { font-size: 9px; }
+.heroPreview .tooltipMetricLabel { font-size: 11px; }
+.heroPreview .tooltipMetricRow strong { font-size: 14px; }
+.heroPreview .understandTooltipSummary { font-size: 11px; padding-top: 6px; }
+.heroPreview .understandStory {
+  grid-column: 1; grid-row: 4; border: 0; padding: 0; min-height: 0;
+  display: flex; flex-direction: column;
+}
+.heroPreview :is(.understandStoryTitle, .storyIntro, .understandCtaWrap) { display: none; }
+.heroPreview .understandTimeline { display: block; min-height: 0; width: 100%; overflow-y: auto; }
+.heroPreview .chapterContent { padding: 10px 12px; }
+.heroPreview .chapterHead { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.heroPreview .chapterMemory { font-size: 14px; }
+.heroPreview .chapterLabel { font-size: 10px; }
+.heroPreview .chapterHead .chapterKept { display: flex; flex-direction: row; align-items: baseline; margin-left: auto; }
+.heroPreview .chapterKeptLabel { font-size: 10px; }
+.heroPreview .chapterDetails { margin-top: 6px; padding-top: 6px; }
+.heroPreview .chapterDetails .chapterMetrics { display: flex; flex-wrap: wrap; font-size: 11px; }
+.heroPreview .chapterRecordBtn { display: inline-flex; font-size: 10px; }
+.heroPreview .chapterInsight, .heroPreview .chapterInsight.travel, .heroPreview .chapterInsight.trend { padding: 0; border: 0; background: transparent; }
+.heroPreview .chapterInsight .insightBadge { display: none; }
+.heroPreview .chapterInsight p { font-size: 12px; line-height: 1.7; }
+.heroPreview .insightWaiting { position: static; margin: auto 12px!important; font-size: 12px; }
+
+.heroPreview .chatMockup { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.heroPreview .chatMockSidebar { border-right: 0; border-bottom: 1px solid var(--color-border); padding: 10px 12px; min-width: 0; }
+.heroPreview .chatMockSidebarHead { margin-bottom: 6px; }
+.heroPreview .chatMockSidebarHead .eyebrow { font-size: 10px; }
+.heroPreview .chatMockNewBtn { width: 26px; height: 26px; }
+.heroPreview .chatSamplesIntro, .heroPreview .chatMockSidebarNote { display: none; }
+.heroPreview .chatMockSessions { display: flex; flex-direction: row; gap: 6px; overflow-x: auto; overflow-y: hidden; padding-bottom: 3px; }
+.heroPreview .chatMockSession.exploreQuestion { flex: 1 0 170px; padding: 7px 8px; min-width: 0; gap: 6px; }
+.heroPreview .chatMockSessionTitle { font-size: 12px; line-height: 1.5; }
+.heroPreview .chatSessionCopy { gap: 0; }
+.heroPreview .chatMockSessionMeta { display: none; }
+.heroPreview .chatMockMain { height: auto; min-height: 0; }
+.heroPreview .chatMockThread { padding: 16px; gap: 16px; }
+.heroPreview .chatMockThread > * { flex-shrink: 0; }
+.heroPreview .chatMockBubble { padding: 10px 12px; }
+.heroPreview .chatMockComposer { padding: 10px 14px; }
+.heroPreview .chatMockChart { padding: 12px; }
+.heroPreview .chatMockChartHeader { flex-wrap: wrap; }
+.heroPreview .chatComposerStatus { font-size: 10px; }
+
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .heroCopy { max-width: 650px; }
+  .hero .intro { max-width: 580px; }
+  .heroPreviewSlot { min-height: 660px; }
+}
+@container hero-preview (max-width: 440px) {
+  .heroPreview .stepBadge { display: none; }
+  .heroPreview .uploadFileDrop { flex-wrap: wrap; justify-content: center; padding: 10px; }
+  .heroPreview .uploadFileName { font-size: 11px; }
+  .heroPreview .uploadStatusChip { font-size: 9px; }
+  .heroPreview .uploadExtractedHeader { font-size: 8px; }
+  .heroPreview .extractedItem { padding: 8px; }
+  .heroPreview .extractedMeta strong { font-size: 12px; }
+  .heroPreview .understandCard { padding: 12px; }
+  .heroPreview .understandPlot, .heroPreview .understandChart { height: 145px; }
+  .heroPreview .understandTooltip { padding: 8px; gap: 6px; }
+  .heroPreview .tooltipMetricLabel { font-size: 10px; }
+  .heroPreview .tooltipScope { font-size: 8px; max-width: 150px; }
+  .heroPreview .chapterHead .chapterKept { display: none; }
+  .heroPreview .chatMockSession.exploreQuestion { flex: 0 0 190px; }
+  .heroPreview .chatMockThread { padding: 12px; }
+  .heroPreview .chatMockComposer { padding: 8px 10px; }
+}
+@media (max-width: 600px) {
+  .heroPreview { padding: 12px; gap: 12px; }
+  .heroPreviewSlot { min-height: 650px; }
+  .heroPreview .walkthroughStepBtn strong { font-size: 22px; }
+  .heroPreviewHeader > .previewLiveLabel { font-size: 9px; }
+  .previewNavigation { gap: 4px; }
+  .previewNavigation button { min-width: 30px; }
+  .previewNavigation button:last-child { padding-inline: 7px; }
+}

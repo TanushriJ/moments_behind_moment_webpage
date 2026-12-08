@@ -14,8 +14,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&amp;family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261112_story_type_17">
-  <script src="./script.js?v=20261112_story_type_17" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261130_hero_preview">
+  <script src="./script.js?v=20261130_hero_preview" defer></script>
 </head>
 
 <body>
@@ -111,101 +111,35 @@
           </div>
         </div>
 
-        <!-- One example conversation, with its breakdown inside a scrollable thread. -->
-        <div class="heroChatSlot">
-        <div class="heroChatStage">
-        <figure class="heroFigure heroChatFigure" id="welcome-story" aria-labelledby="hero-chat-question">
-          <div class="heroConversation" tabindex="0" role="region" aria-label="Example spending conversation">
-            <div class="heroChatUser">
-              <span>You</span>
-              <p id="hero-chat-question"><span class="heroChatQuestionText">Why did I spend more this month?</span></p>
-            </div>
-            <div class="heroChatAnswer">
-              <p class="heroChatIntro"><span class="heroChatAvatar" aria-hidden="true">✳</span>You spent <strong>€1,390 more than last month</strong>. The couch explains <strong>90% of the increase</strong>. Separating regular costs from one-off purchases helps you see what changed.</p>
-              <div class="heroChatAnswerBody">
-                <dl class="heroCostBreakdown">
-                  <div>
-                    <dt>Fixed costs <strong>€1,174.49</strong></dt>
-                    <dd>Rent €900 · Utilities €200 · Subscriptions €74.49</dd>
-                  </div>
-                  <div>
-                    <dt>Variable costs <strong>€650</strong></dt>
-                    <dd>Groceries €350 · Transport €120 · Eating out €180</dd>
-                  </div>
-                  <div>
-                    <dt>One-off purchase <strong>€1,250</strong></dt>
-                    <dd>A new couch from HAY Amsterdam.</dd>
-                  </div>
-                </dl>
-                <div class="heroCostChart" role="group" aria-labelledby="hero-cost-chart-title">
-                  <p id="hero-cost-chart-title">What increased from last month</p>
-                  <div class="heroCostColumns">
-                    <div class="heroCostColumn"><div class="heroCostTrack"><div class="heroCostBar fixed" style="height:3.2%"><strong>+€40</strong></div></div><span>Fixed costs</span></div>
-                    <div class="heroCostColumn"><div class="heroCostTrack"><div class="heroCostBar variable" style="height:8%"><strong>+€100</strong></div></div><span>Variable costs</span></div>
-                    <div class="heroCostColumn"><div class="heroCostTrack"><div class="heroCostBar purchase" style="height:100%"><strong>+€1,250</strong></div></div><span>New couch</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="heroFollowupExchange" id="hero-followup-exchange" aria-live="polite" hidden></div>
-          </div>
-          <div class="heroFollowups" role="group" aria-label="Follow-up questions">
-            <button type="button" data-hero-followup="changed" aria-controls="hero-followup-exchange" aria-pressed="false">What changed?</button>
-            <button type="button" data-hero-followup="bills" aria-controls="hero-followup-exchange" aria-pressed="false">Which bills went up?</button>
-            <button type="button" data-hero-followup="everyday" aria-controls="hero-followup-exchange" aria-pressed="false">What about everyday costs?</button>
-          </div>
-        </figure>
-        </div>
-        </div>
-      </section>
-
-
-      <!-- ═══ WALKTHROUGH — "See it in practice" ═══ -->
-      <section class="section wrap" id="welcome-walkthrough" aria-labelledby="welcome-demo-title">
+        <div class="heroPreviewSlot">
+      <section class="heroPreview" id="welcome-walkthrough" aria-labelledby="welcome-demo-title">
         <span id="welcome-demo" class="anchorAlias" aria-hidden="true"></span>
-        <p class="eyebrow">01 / SEE IT IN PRACTICE</p>
-        <div class="sectionIntro">
-          <h2 id="welcome-demo-title">From your first upload <em>to a clearer picture.</em></h2>
-        </div>
-        <div class="previewToolbar">
-          <div class="previewLiveLabel"><span class="previewLiveDot" aria-hidden="true"></span><span id="preview-status">LIVE PREVIEW · Watch a statement become a story</span></div>
-        </div>
-
-        <!-- Walkthrough Stepper -->
+        <h2 id="welcome-demo-title" class="srOnly">See it in practice</h2>
+        <div class="heroPreviewHeader">
+          <div class="previewLiveLabel"><span class="previewLiveDot" aria-hidden="true"></span>LIVE PREVIEW</div>
+          <span id="preview-status" class="srOnly">LIVE PREVIEW · Watch a statement become a story</span>
         <div class="walkthroughStepper" role="tablist" aria-label="Interactive app walkthrough">
           <button class="walkthroughStepBtn active" type="button" data-step="0" role="tab" aria-selected="true"
             id="step-upload" tabindex="0" aria-controls="panel-upload">
-            <span class="stepBadge">01</span>
-            <div class="stepMeta">
-              <strong>Upload</strong>
-              <span>Drop a CSV statement</span>
-            </div>
-            <div class="stepTrack">
-              <div class="stepFill"></div>
-            </div>
+            <strong>Upload</strong><span class="stepBadge">01 / 03</span>
+            <span class="stepTrack" aria-hidden="true"><span class="stepFill"></span></span>
           </button>
           <button class="walkthroughStepBtn" type="button" data-step="1" role="tab" aria-selected="false"
-            id="step-understand" tabindex="-1" aria-controls="panel-understand">
-            <span class="stepBadge">02</span>
-            <div class="stepMeta">
-              <strong>Understand</strong>
-              <span>Understand your expenses. Get more clarity.</span>
-            </div>
-            <div class="stepTrack">
-              <div class="stepFill"></div>
-            </div>
+            id="step-understand" tabindex="-1" aria-controls="panel-understand" hidden>
+            <strong>Understand</strong><span class="stepBadge">02 / 03</span>
+            <span class="stepTrack" aria-hidden="true"><span class="stepFill"></span></span>
           </button>
           <button class="walkthroughStepBtn" type="button" data-step="2" role="tab" aria-selected="false"
-            id="step-explore" tabindex="-1" aria-controls="panel-explore">
-            <span class="stepBadge">03</span>
-            <div class="stepMeta">
-              <strong>Explore your questions</strong>
-              <span>Reduce overwhelm and get clarity.</span>
-            </div>
-            <div class="stepTrack">
-              <div class="stepFill"></div>
-            </div>
+            id="step-explore" tabindex="-1" aria-controls="panel-explore" hidden>
+            <strong>Explore</strong><span class="stepBadge">03 / 03</span>
+            <span class="stepTrack" aria-hidden="true"><span class="stepFill"></span></span>
           </button>
+        </div>
+          <div class="previewNavigation" role="group" aria-label="Preview playback">
+            <button type="button" id="preview-previous" aria-label="Previous preview step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>
+            <button type="button" id="preview-next" aria-label="Next preview step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>
+            <button type="button" id="preview-replay">Replay</button>
+          </div>
         </div>
 
         <!-- Walkthrough Container -->
@@ -681,6 +615,8 @@
         <div class="previewPrivacy">
           <span>Your files stay on your computer.</span>
           <a class="explorePrivacyBtn" href="#welcome-privacy">See the Privacy Shield <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
         </div>
       </section>
 
